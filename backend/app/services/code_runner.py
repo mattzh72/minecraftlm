@@ -37,6 +37,39 @@ def _extract_error_line(tb: traceback.TracebackException, source_path: Path) -> 
     return tb.stack[-1].lineno if tb.stack else None
 
 
+def get_structure_info(structure: Dict[str, Any]) -> List[dict]:
+    """
+    Generate soft informational notes about the structure.
+    These are hints for the agent, not hard rules.
+    """
+    info = []
+    blocks = structure.get("blocks", [])
+    if not blocks:
+        return info
+
+    # Calculate bounding box
+    min_x = min(b["start"][0] for b in blocks)
+    max_x = max(b["end"][0] for b in blocks)
+    min_y = min(b["start"][1] for b in blocks)
+    max_y = max(b["end"][1] for b in blocks)
+    min_z = min(b["start"][2] for b in blocks)
+    max_z = max(b["end"][2] for b in blocks)
+
+    width = max_x - min_x + 1
+    height = max_y - min_y + 1
+    depth = max_z - min_z + 1
+
+    # Always report dimensions with player-height context
+    player_heights = height / 2
+    info.append({
+        "category": "StructureInfo",
+        "message": f"Structure dimensions: {width}×{height}×{depth} blocks "
+                   f"(height = {player_heights:.1f} player heights).",
+    })
+
+    return info
+
+
 def _set_resource_limits() -> None:
     timeout_s = float(os.environ.get("SDK_RUNNER_TIMEOUT_S", "60"))
     max_mem_mb = int(os.environ.get("SDK_RUNNER_MAX_MEM_MB", "4096"))
@@ -112,6 +145,9 @@ def run_script(source_path: Path) -> RunnerResult:
                 warnings=warning_payloads,
                 captured_output=_truncate(output_buffer.getvalue()),
             )
+
+        # Add structure info for the agent (soft hints about dimensions/proportions)
+        warning_payloads.extend(get_structure_info(structure))
 
         return RunnerResult(
             ok=True,

@@ -148,6 +148,31 @@ These are NON-NEGOTIABLE MINIMUMS. The rendering engine handles large voxel coun
 
 Curves and organic shapes require MORE blocks to look good. A sphere should use the maximum radius appropriate for the design. Jagged 3-block curves are unacceptable when 10-block smooth curves are possible.
 
+# Object Size Proportions
+
+A Minecraft player is 2 blocks tall. Use this as your absolute reference for sizing objects:
+
+| Object | Height | Width | Depth | Notes |
+|--------|--------|-------|-------|-------|
+| Player/person | 2 | 1 | 1 | Reference for everything |
+| Door | 2 | 1 | - | Must fit player |
+| Chair/stool | 1 | 1 | 1 | Seat at waist height |
+| Table | 1 | 2-3 | 2-3 | Slightly below player waist |
+| Bed | 1 | 2 | 3 | Player lies flat |
+| Compact car | 2-3 | 2-3 | 4-5 | Player should fit inside |
+| Truck/SUV | 3-4 | 3 | 5-7 | Slightly taller than player |
+| Single-story room | 3-4 | - | - | Floor to ceiling |
+| Vending machine | 3 | 1-2 | 1 | Taller than player |
+| Streetlamp | 4-5 | 1 | 1 | Above player head |
+
+**Proportion sanity check:** Before finalizing any object, ask: "Would a 2-block-tall player look correct standing next to this?" If a car is 6 blocks tall, a player would look like a child next to it—scale it down.
+
+For isometric dioramas specifically:
+- Keep total footprint compact (15-30 blocks per side)
+- All objects must be proportional to each other
+- Include exterior context: sidewalk, street corner, ambient props
+- Add small details: potted plants, signs, trash cans, bikes
+
 # Structural Design Principles
 
 ## Physical Connectivity
